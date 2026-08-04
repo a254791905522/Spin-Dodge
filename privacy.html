@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy – Spin Dodge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #071018;
+            --bg-mid: #0c1a28;
+            --ring: #1ee6c8;
+            --spike: #ff5a3d;
+            --spike-soft: #ff8a55;
+            --text: #d7e6ef;
+            --muted: #7f9aab;
+            --panel: rgba(10, 24, 36, 0.92);
+            --line: rgba(30, 230, 200, 0.28);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Rajdhani", sans-serif;
+            background:
+                radial-gradient(circle at 18% 12%, rgba(30, 230, 200, 0.12) 0%, transparent 36%),
+                radial-gradient(circle at 88% 78%, rgba(255, 90, 61, 0.1) 0%, transparent 34%),
+                linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #091520 100%);
+            min-height: 100vh;
+            color: var(--text);
+            padding: 36px 18px 56px;
+            line-height: 1.7;
+        }
+
+        .shell {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.95rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ring);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .brand:hover {
+            color: #fff;
+        }
+
+        .store-mini {
+            text-decoration: none;
+            color: #061018;
+            background: linear-gradient(135deg, var(--ring), #ffe0a3);
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            border-radius: 10px;
+        }
+
+        .doc {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 40px 36px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        .doc-header {
+            text-align: left;
+            padding-bottom: 24px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid rgba(30, 230, 200, 0.18);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.85rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--spike-soft);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: "Orbitron", sans-serif;
+            font-size: clamp(1.7rem, 4vw, 2.2rem);
+            color: #fff;
+            letter-spacing: 0.04em;
+            margin-bottom: 10px;
+        }
+
+        .summary {
+            color: var(--muted);
+            font-size: 1.08rem;
+            max-width: 58ch;
+        }
+
+        .stamp {
+            margin-top: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(30, 230, 200, 0.3);
+            background: rgba(30, 230, 200, 0.08);
+            color: var(--ring);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        .stamp::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--ring);
+        }
+
+        .callout {
+            margin: 28px 0;
+            padding: 20px 22px;
+            border-radius: 16px;
+            border-left: 4px solid var(--ring);
+            background: linear-gradient(90deg, rgba(30, 230, 200, 0.1), rgba(255, 255, 255, 0.02));
+        }
+
+        .callout strong {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px;
+            margin: 28px 0;
+        }
+
+        .card {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px 22px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .card h2 {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.92rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ring);
+            margin-bottom: 10px;
+        }
+
+        .card.alt h2 {
+            color: var(--spike-soft);
+        }
+
+        .card p,
+        .card li {
+            color: var(--text);
+            font-size: 1.04rem;
+        }
+
+        .card ul {
+            margin: 10px 0 0 1.2rem;
+        }
+
+        .card li {
+            margin: 8px 0;
+        }
+
+        .card li::marker {
+            color: var(--ring);
+        }
+
+        .card.alt li::marker {
+            color: var(--spike-soft);
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .note {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 0.98rem;
+        }
+
+        a {
+            color: var(--ring);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--spike-soft);
+        }
+
+        .actions {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            color: var(--ring);
+            font-weight: 700;
+            background: rgba(30, 230, 200, 0.06);
+        }
+
+        .back:hover {
+            background: rgba(30, 230, 200, 0.14);
+            color: #fff;
+        }
+
+        .fineprint {
+            margin-top: 26px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(30, 230, 200, 0.14);
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 700px) {
+            .doc {
+                padding: 28px 18px;
+            }
+
+            .split {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="shell">
+        <div class="topbar">
+            <a class="brand" href="index.html">Spin Dodge</a>
+            <a class="store-mini" href="https://apps.apple.com/us/app/spin-dodge/id6788635706?uo=4" target="_blank" rel="noopener noreferrer">App Store</a>
+        </div>
+
+        <article class="doc">
+            <header class="doc-header">
+                <span class="eyebrow">Product Privacy Notice</span>
+                <h1>How Spin Dodge Handles Privacy</h1>
+                <p class="summary">
+                    This notice explains what happens when you play Spin Dodge, our circular arcade reflex game available on the App Store. It applies to the game and this product website.
+                </p>
+                <div class="stamp">Effective: August 2026</div>
+            </header>
+
+            <div class="callout">
+                <p><strong>Short version:</strong> According to the App Store privacy label for Spin Dodge, the developer does not collect data from the app. Gameplay progress and settings, if any, stay on your device unless you choose to leave the app for a linked service.</p>
+            </div>
+
+            <div class="grid">
+                <section class="card">
+                    <h2>Who this covers</h2>
+                    <p>Spin Dodge is a free casual arcade title for iPhone and iPad. This policy is published for the product. It does not ask for accounts, profiles, or sign-in to play the core game.</p>
+                </section>
+
+                <section class="card alt">
+                    <h2>What we do not gather</h2>
+                    <ul>
+                        <li>Names, emails, phone numbers, or mailing addresses</li>
+                        <li>Precise location</li>
+                        <li>Gameplay analytics sold or shared for tracking</li>
+                        <li>Contact lists, photos, or microphone access for identity</li>
+                    </ul>
+                </section>
+
+                <div class="split">
+                    <section class="card">
+                        <h2>On-device play</h2>
+                        <p>Scores, settings, and run history may be stored locally so the game can resume as you left it. That information is not sent to a Spin Dodge account server because the product does not operate a player account system.</p>
+                    </section>
+                    <section class="card alt">
+                        <h2>Advertising note</h2>
+                        <p>Spin Dodge may include advertising as disclosed in the App Store listing. If an ad network is present, it may process limited technical information under its own policy. Review any prompts or OS privacy controls before interacting with ads.</p>
+                    </section>
+                </div>
+
+                <section class="card">
+                    <h2>Why this approach</h2>
+                    <p>The game is designed around fast local sessions: tap to reverse, dodge spinning spikes, and collect power-ups. Privacy practices follow that model—keep the experience on-device, avoid unnecessary personal data, and limit outbound sharing.</p>
+                </section>
+
+                <section class="card alt">
+                    <h2>Children &amp; age rating</h2>
+                    <p>Spin Dodge is rated 4+. We do not knowingly collect personal information from children. Parents and guardians can use device settings to manage app permissions, Screen Time, and App Store purchases.</p>
+                </section>
+
+                <section class="card">
+                    <h2>Outside links</h2>
+                    <p>Leaving Spin Dodge for the App Store or another site means those destinations apply their own rules. This notice only covers Spin Dodge and the pages that publish this policy.</p>
+                </section>
+
+                <section class="card alt">
+                    <h2>Your choices</h2>
+                    <ul>
+                        <li>Uninstall the app to remove local game data stored on the device</li>
+                        <li>Use iOS privacy and tracking controls for advertising and app permissions</li>
+                        <li>Limit or reset advertising identifiers in system settings if available on your device</li>
+                    </ul>
+                    <p class="note">Because Spin Dodge does not maintain a personal data account for players, there is typically no remote profile to export or delete from our side.</p>
+                </section>
+
+                <section class="card">
+                    <h2>Policy changes</h2>
+                    <p>If practices change—for example after adding a new feature—we will update this page and revise the effective date above. Continued use after an update means you accept the revised notice.</p>
+                </section>
+
+                <section class="card alt">
+                    <h2>Product contact</h2>
+                    <p>For privacy questions about Spin Dodge, use the App Store product page for the title. Do not send personal documents or sensitive identifiers through informal channels.</p>
+                    <p style="margin-top:12px;">
+                        <a href="https://apps.apple.com/us/app/spin-dodge/id6788635706?uo=4" target="_blank" rel="noopener noreferrer">Spin Dodge on the App Store</a>
+                    </p>
+                </section>
+            </div>
+
+            <div class="actions">
+                <a class="back" href="index.html">&larr; Back to Spin Dodge</a>
+            </div>
+
+            <p class="fineprint">
+                By installing or using Spin Dodge, you acknowledge this privacy notice. If you disagree, please discontinue use of the app and related product pages.
+            </p>
+        </article>
+    </div>
+</body>
+
+</html>

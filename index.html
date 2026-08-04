@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spin Dodge – Circular Arcade Reflex Challenge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #071018;
+            --bg-mid: #0c1a28;
+            --ring: #1ee6c8;
+            --ring-dim: rgba(30, 230, 200, 0.22);
+            --spike: #ff5a3d;
+            --spike-soft: #ff8a55;
+            --ball: #f4f7fb;
+            --text: #d7e6ef;
+            --muted: #7f9aab;
+            --panel: rgba(10, 24, 36, 0.88);
+            --line: rgba(30, 230, 200, 0.28);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Rajdhani", sans-serif;
+            background:
+                radial-gradient(circle at 50% 18%, rgba(30, 230, 200, 0.16) 0%, transparent 42%),
+                radial-gradient(circle at 80% 80%, rgba(255, 90, 61, 0.12) 0%, transparent 38%),
+                linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #091520 100%);
+            min-height: 100vh;
+            color: var(--text);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .arena {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .orbit {
+            position: absolute;
+            border: 1px solid var(--ring-dim);
+            border-radius: 50%;
+            left: 50%;
+            top: 42%;
+            transform: translate(-50%, -50%);
+            animation: spinRing linear infinite;
+        }
+
+        .orbit:nth-child(1) {
+            width: min(92vw, 720px);
+            height: min(92vw, 720px);
+            animation-duration: 28s;
+            border-color: rgba(30, 230, 200, 0.14);
+        }
+
+        .orbit:nth-child(2) {
+            width: min(68vw, 520px);
+            height: min(68vw, 520px);
+            animation-duration: 18s;
+            animation-direction: reverse;
+            border-color: rgba(255, 90, 61, 0.16);
+        }
+
+        .orbit:nth-child(3) {
+            width: min(44vw, 340px);
+            height: min(44vw, 340px);
+            animation-duration: 12s;
+            border-style: dashed;
+        }
+
+        .spike-dot {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--spike);
+            border-radius: 2px;
+            box-shadow: 0 0 12px rgba(255, 90, 61, 0.7);
+            top: 8%;
+            left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+        }
+
+        .orbit:nth-child(2) .spike-dot {
+            background: var(--ring);
+            box-shadow: 0 0 12px rgba(30, 230, 200, 0.7);
+            top: auto;
+            bottom: 10%;
+        }
+
+        @keyframes spinRing {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 48px 20px 56px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .logo-mark {
+            width: 132px;
+            height: 132px;
+            margin: 0 auto 22px;
+            position: relative;
+            animation: pulseSoft 3.6s ease-in-out infinite;
+        }
+
+        @keyframes pulseSoft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+
+        .logo-mark svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 10px 24px rgba(30, 230, 200, 0.25));
+        }
+
+        h1 {
+            font-family: "Orbitron", sans-serif;
+            font-weight: 800;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            letter-spacing: 0.04em;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        h1 span {
+            color: var(--ring);
+        }
+
+        .tagline {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--spike-soft);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        .chip {
+            border: 1px solid var(--line);
+            background: rgba(30, 230, 200, 0.06);
+            color: var(--ring);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .chip.alt {
+            border-color: rgba(255, 90, 61, 0.35);
+            color: var(--spike-soft);
+            background: rgba(255, 90, 61, 0.08);
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 34px 32px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        .intro {
+            font-size: 1.12rem;
+            line-height: 1.75;
+            color: var(--text);
+            margin-bottom: 28px;
+        }
+
+        .intro strong {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-family: "Orbitron", sans-serif;
+            font-size: 1.05rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ring);
+            margin-bottom: 16px;
+        }
+
+        .howto {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .step {
+            display: grid;
+            grid-template-columns: 42px 1fr;
+            gap: 14px;
+            align-items: start;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .step-num {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-family: "Orbitron", sans-serif;
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: var(--bg-deep);
+            background: linear-gradient(135deg, var(--ring), #7ff0de);
+        }
+
+        .step:nth-child(2) .step-num {
+            background: linear-gradient(135deg, var(--spike), var(--spike-soft));
+            color: #fff;
+        }
+
+        .step:nth-child(3) .step-num {
+            background: linear-gradient(135deg, #4ea8ff, #7ec8ff);
+        }
+
+        .step h3 {
+            font-size: 1.08rem;
+            color: #fff;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .step p {
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.55;
+        }
+
+        .powers {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .power {
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(30, 230, 200, 0.18);
+            background: linear-gradient(160deg, rgba(30, 230, 200, 0.08), rgba(255, 255, 255, 0.02));
+        }
+
+        .power:nth-child(2),
+        .power:nth-child(3) {
+            border-color: rgba(255, 90, 61, 0.22);
+            background: linear-gradient(160deg, rgba(255, 90, 61, 0.08), rgba(255, 255, 255, 0.02));
+        }
+
+        .power h3 {
+            font-size: 1.05rem;
+            color: #fff;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .power p {
+            color: var(--muted);
+            font-size: 0.98rem;
+            line-height: 1.5;
+        }
+
+        .cta-row {
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .store-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #061018;
+            font-family: "Orbitron", sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.04em;
+            padding: 16px 28px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--ring) 0%, #7ff0de 45%, #ffe0a3 100%);
+            box-shadow: 0 10px 28px rgba(30, 230, 200, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .store-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 36px rgba(30, 230, 200, 0.4);
+        }
+
+        .footer {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(30, 230, 200, 0.16);
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.98rem;
+        }
+
+        .footer a {
+            color: var(--ring);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .footer a:hover {
+            color: var(--spike-soft);
+        }
+
+        @media (max-width: 640px) {
+            .panel {
+                padding: 26px 18px;
+            }
+
+            .powers {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="arena" aria-hidden="true">
+        <div class="orbit"><span class="spike-dot"></span></div>
+        <div class="orbit"><span class="spike-dot"></span></div>
+        <div class="orbit"></div>
+    </div>
+
+    <div class="wrap">
+        <header class="hero">
+            <div class="logo-mark" aria-hidden="true">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#1ee6c8"/>
+                            <stop offset="100%" stop-color="#4ea8ff"/>
+                        </linearGradient>
+                        <linearGradient id="spikeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ff5a3d"/>
+                            <stop offset="100%" stop-color="#ff8a55"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="60" cy="60" r="46" fill="none" stroke="url(#ringGrad)" stroke-width="5"/>
+                    <circle cx="60" cy="60" r="32" fill="none" stroke="rgba(30,230,200,0.25)" stroke-width="2" stroke-dasharray="6 8"/>
+                    <polygon points="60,8 66,28 54,28" fill="url(#spikeGrad)"/>
+                    <polygon points="104,42 86,52 92,36" fill="url(#spikeGrad)"/>
+                    <polygon points="96,88 76,82 88,70" fill="url(#spikeGrad)"/>
+                    <circle cx="60" cy="78" r="9" fill="#f4f7fb"/>
+                    <circle cx="57" cy="75" r="2.5" fill="#1ee6c8"/>
+                </svg>
+            </div>
+            <h1>Spin <span>Dodge</span></h1>
+            <p class="tagline">One tap. Endless tension.</p>
+            <div class="meta">
+                <span class="chip">Free</span>
+                <span class="chip alt">Casual Arcade</span>
+                <span class="chip">iOS 15+</span>
+                <span class="chip alt">Ages 4+</span>
+            </div>
+        </header>
+
+        <main class="panel">
+            <p class="intro">
+                <strong>Avoid the spinning spikes.</strong> In Spin Dodge you guide a ball along a circular path while deadly obstacles race around the ring. Tap to reverse direction, weave through gaps, and survive as the pace climbs. Grab power-ups, sharpen your timing, and chase a longer run every time.
+            </p>
+
+            <h2>How to Play</h2>
+            <div class="howto">
+                <div class="step">
+                    <div class="step-num">01</div>
+                    <div>
+                        <h3>Stay on the circle</h3>
+                        <p>Your ball travels a fixed ring. Spikes spin along the same path — collision ends the run.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">02</div>
+                    <div>
+                        <h3>Tap to reverse</h3>
+                        <p>One touch flips your direction instantly. Perfect timing is the only way through tight gaps.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">03</div>
+                    <div>
+                        <h3>Outlast the speed-up</h3>
+                        <p>As the match continues, everything accelerates. Focus, react, and keep moving.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Power-Ups</h2>
+            <div class="powers">
+                <div class="power">
+                    <h3>Shield</h3>
+                    <p>Absorb a hit and keep your streak alive.</p>
+                </div>
+                <div class="power">
+                    <h3>Slow</h3>
+                    <p>Ease the pace of the ball and spinning hazards.</p>
+                </div>
+                <div class="power">
+                    <h3>Magnet</h3>
+                    <p>Pull nearby collectibles toward you.</p>
+                </div>
+                <div class="power">
+                    <h3>Life</h3>
+                    <p>Earn another chance when a run would end.</p>
+                </div>
+            </div>
+
+            <div class="cta-row">
+                <a class="store-btn" href="https://apps.apple.com/us/app/spin-dodge/id6788635706?uo=4" target="_blank" rel="noopener noreferrer">
+                    Download on the App Store
+                </a>
+            </div>
+
+            <div class="footer">
+                <p>
+                    <a href="privacy.html">Privacy Policy</a>
+                    &nbsp;&middot;&nbsp;
+                    &copy; Spin Dodge
+                </p>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
